@@ -10,6 +10,7 @@ public class Player : MonoBehaviour
 {
     [SerializeField] float speed;
     [SerializeField] float jumpSpeed;
+    [SerializeField] float attackCooldown;
     [SerializeField] LayerMask groundLayer;
     [SerializeField] LayerMask enemyLayer;
 
@@ -87,7 +88,7 @@ public class Player : MonoBehaviour
         {
             await UniTask.Delay(TimeSpan.FromSeconds(0.5f));
             col.enabled = false;
-            await UniTask.Delay(TimeSpan.FromSeconds(2.5f));
+            await UniTask.Delay(TimeSpan.FromSeconds(attackCooldown));
             isAttack = true;
         }
     }
@@ -108,14 +109,6 @@ public class Player : MonoBehaviour
         {
             // 地面に接触したときの処理
             isGrounded = true;
-        }
-    }
-
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
-        if (((1 << collision.gameObject.layer) & enemyLayer) != 0)
-        {
-            Debug.Log(collision.gameObject.name);
         }
     }
 }
