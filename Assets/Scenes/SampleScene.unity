@@ -2127,7 +2127,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   enemyPrefab: {fileID: 9211237995473593242, guid: 18b0b16fb75aff54fa0aa88c2f814bf9, type: 3}
   player: {fileID: 2048917644}
-  spawnInterval: 5
+  spawnInterval: 20
 --- !u!4 &1347574876
 Transform:
   m_ObjectHideFlags: 0
