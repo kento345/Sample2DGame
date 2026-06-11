@@ -5,7 +5,6 @@ public class Spwan : MonoBehaviour
     [SerializeField] GameObject enemyPrefab;
     [SerializeField] GameObject player;
     [SerializeField] float spawnInterval = 2f;
-    float curentInterval = 0;
     int spawnCount = 0;
     int enemyCount = 0;
 
@@ -13,18 +12,13 @@ public class Spwan : MonoBehaviour
     void Start()
     {
         spawnCount = 1;
-        curentInterval = spawnInterval;
         CreateEnemy();
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (spawnInterval > 0)
-        {
-            spawnInterval -= Time.deltaTime;
-        }
-        else if(spawnInterval < 0 && enemyCount < spawnCount)
+        if( enemyCount < spawnCount)
         {
             CreateEnemy();
         }
@@ -33,8 +27,14 @@ public class Spwan : MonoBehaviour
     {
         Vector3 spawnPosition = new Vector3(transform.position.x, transform.position.y, 0);
         var obj = Instantiate(enemyPrefab, spawnPosition, Quaternion.identity);
-        obj.GetComponent<Enemy>().player = player;
-        spawnInterval = curentInterval;
+        var enemy = obj.GetComponent<Enemy>();
+        enemy.player = player;
+        enemy.spwan = this;
         enemyCount++;
+    }
+    public void EnemyDestoryed()
+    {
+        spawnCount++;
+        enemyCount--;
     }
 }

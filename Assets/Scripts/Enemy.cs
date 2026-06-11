@@ -14,6 +14,7 @@ public class Enemy : MonoBehaviour
     public float MaxLife => 100f;
     public ReactiveProperty<float> life { get; private set; } = new();
 
+    public Spwan spwan;
     Rigidbody2D rb;
     Sencer sencer;
 
@@ -68,6 +69,14 @@ public class Enemy : MonoBehaviour
         {
             life.Value -= 20f;
             isHit = true;
+        }
+    }
+
+    void OnDestroy()
+    {
+        if(spwan != null)
+        {
+            spwan.EnemyDestoryed();
         }
     }
 }
